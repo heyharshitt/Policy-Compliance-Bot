@@ -16,6 +16,7 @@ rank-bm25
 # Document parsing
 python-docx
 pypdf
+docx2txt
 
 # API layer
 fastapi
