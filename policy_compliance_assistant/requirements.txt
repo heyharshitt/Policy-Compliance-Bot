@@ -1,0 +1,33 @@
+# Core LLM + Agent Framework
+langgraph
+langchain-core
+langchain-openai
+langchain-community
+
+# OpenAI SDK
+openai
+
+# Vector database
+faiss-cpu
+
+# Hybrid retrieval
+rank-bm25
+
+# Document parsing
+python-docx
+pypdf
+
+# API layer
+fastapi
+uvicorn
+
+# Configuration
+python-dotenv
+pydantic
+
+# Utilities
+tqdm
+numpy
+
+# Evaluation
+deepeval
