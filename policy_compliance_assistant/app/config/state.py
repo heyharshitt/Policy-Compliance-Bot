@@ -1,0 +1,130 @@
+from typing import List, Optional
+from typing_extensions import TypedDict
+from pydantic import BaseModel, Field
+
+
+# ----------------------------
+# Query Understanding Output
+# ----------------------------
+
+class QueryAnalysis(BaseModel):
+    """
+    Structured output from Query Understanding Agent
+    """
+
+    intent: str = Field(
+        description="Intent of the user query (policy_lookup, compliance_check, policy_explanation)"
+    )
+
+    policy_domain: Optional[str] = Field(
+        default=None,
+        description="Relevant policy domain such as hr_policy, cybersecurity_policy, data_governance"
+    )
+
+    rewritten_query: str = Field(
+        description="Optimized query for retrieval"
+    )
+
+# ----------------------------
+# Guardrails Schema
+# ----------------------------
+class GuardrailResult(BaseModel):
+    """
+    Result of guardrail safety checks
+    """
+
+    is_safe: bool = Field(
+        description="Whether the query passed safety checks"
+    )
+
+    reason: Optional[str] = Field(
+        default=None,
+        description="Reason for blocking the query"
+    )
+
+# ----------------------------
+# Retrieved Document Schema
+# ----------------------------
+
+class RetrievedDocument(BaseModel):
+    """
+    Represents one retrieved policy chunk
+    """
+
+    content: str
+    source: Optional[str]
+    section: Optional[str]
+    chunk_id: Optional[str]
+
+
+# ----------------------------
+# Compliance Reasoning Output
+# ----------------------------
+
+class ComplianceResult(BaseModel):
+    """
+    Output of the Compliance Reasoning Agent
+    """
+
+    decision: str = Field(
+        description="Compliance decision (ALLOWED, NOT_ALLOWED, CONDITIONALLY_ALLOWED, INSUFFICIENT_INFORMATION)"
+    )
+
+    explanation: str = Field(
+        description="Explanation of the compliance decision"
+    )
+
+    policy_references: List[str] = Field(
+        description="List of cited policy sections or sources"
+    )
+
+    confidence_score: float = Field(
+        description="Confidence score of the compliance reasoning"
+    )
+
+
+# ----------------------------
+# Final Response Schema
+# ----------------------------
+
+class FinalResponse(BaseModel):
+    """
+    Final answer returned to the user
+    """
+
+    answer: str
+    citations: Optional[List[str]] = None
+
+
+# ----------------------------
+# LangGraph Shared State
+# ----------------------------
+
+class GraphState(TypedDict):
+    """
+    Shared state passed between LangGraph nodes
+    """
+
+    # user input
+    user_query: str
+
+    # query understanding
+    query_analysis: Optional[QueryAnalysis]
+
+    # retrieval query used for search
+    retrieval_query: Optional[str]
+
+    # guardrail result
+    guardrail_result: Optional[GuardrailResult]
+
+    # retrieved policy documents
+    retrieved_documents: Optional[List[RetrievedDocument]]
+
+    # compliance reasoning output
+    compliance_result: Optional[ComplianceResult]
+
+    # final response
+    final_response: Optional[FinalResponse]
+
+    # optional reasoning trace
+    reasoning_trace: Optional[List[str]]

@@ -16,6 +16,7 @@ VECTOR_STORE_PATH = "policy_compliance_assistant/vector_store"
 
 # OpenAI configuration
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
+OPENAI_MODEL = "gpt-4o-mini"
 EMBEDDING_MODEL = "text-embedding-3-small"
 
 # Retrieval settings
