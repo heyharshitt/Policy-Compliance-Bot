@@ -27,3 +27,17 @@ CHUNK_OVERLAP = 200
 SEMANTIC_K = 10
 BM25_K = 10
 FINAL_K = 5
+
+#LangSmith Configuration
+# LangSmith Configuration
+LANGCHAIN_TRACING_V2 = True
+LANGCHAIN_API_KEY = os.getenv("LANGSMITH_API_KEY")
+LANGCHAIN_PROJECT = "policy-compliance-assistant"
+LANGCHAIN_ENDPOINT = "https://api.smith.langchain.com"
+
+# Apply LangSmith environment variables at runtime
+if LANGCHAIN_TRACING_V2:
+    os.environ["LANGCHAIN_TRACING_V2"] = "true"
+    os.environ["LANGCHAIN_API_KEY"] = LANGCHAIN_API_KEY or ""
+    os.environ["LANGCHAIN_PROJECT"] = LANGCHAIN_PROJECT
+    os.environ["LANGCHAIN_ENDPOINT"] = LANGCHAIN_ENDPOINT

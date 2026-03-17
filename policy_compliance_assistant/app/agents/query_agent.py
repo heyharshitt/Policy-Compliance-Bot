@@ -10,7 +10,12 @@ from policy_compliance_assistant.app.agents.prompts.query import QUERY_PROMPT
 # Initialize LLM
 llm = ChatOpenAI(
     model=OPENAI_MODEL,
-    temperature=0
+    temperature=0,
+).with_config(
+    {
+        "run_name": "query_understanding_llm",
+        "tags": ["agent:query_understanding"]
+    }
 )
 
 # Use structured output aligned with Pydantic schema
@@ -32,7 +37,11 @@ def query_understanding_node(state: GraphState) -> Dict[str, Any]:
         [
             {"role": "system", "content": QUERY_PROMPT},
             {"role": "user", "content": user_query}
-        ]
+        ],
+        config={
+            "run_name": "query_understanding_node",
+            "tags": ["node", "query"]
+        }
     )
 
     # Build reasoning trace

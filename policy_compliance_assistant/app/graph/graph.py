@@ -52,7 +52,12 @@ def build_workflow():
     workflow.add_edge("response", END)
 
     # Compile graph
-    app = workflow.compile()
+    app = workflow.compile().with_config(
+        {
+            "run_name": "policy_compliance_graph",
+            "tags": ["langgraph", "policy-compliance"]
+        }
+    )
 
     return app
 

@@ -16,7 +16,12 @@ from policy_compliance_assistant.app.agents.prompts.reasoning import (
 
 llm = ChatOpenAI(
     model=OPENAI_MODEL,
-    temperature=0
+    temperature=0,
+).with_config(
+    {
+        "run_name": "reasoning_llm",
+        "tags": ["agent:reasoning"]
+    }
 )
 
 structured_llm = llm.with_structured_output(ComplianceResult)
@@ -92,7 +97,11 @@ def reasoning_node(state: GraphState) -> Dict[str, Any]:
         [
             {"role": "system", "content": REASONING_SYSTEM_PROMPT},
             {"role": "user", "content": reasoning_input},
-        ]
+        ],
+        config={
+            "run_name": "reasoning_node",
+            "tags": ["node", "reasoning"]
+        }
     )
 
     reasoning_trace = state.get("reasoning_trace", [])

@@ -17,3 +17,4 @@ class ComplianceResponse(BaseModel):
 
     answer: str
     citations: Optional[List[str]] = None
+    status: str

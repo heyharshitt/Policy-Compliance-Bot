@@ -1,5 +1,5 @@
 from typing import Dict, Any, List, Set
-
+from langsmith import traceable
 from policy_compliance_assistant.app.config.state import (
     GraphState,
     RetrievedDocument
@@ -52,7 +52,7 @@ def _filter_documents(docs: List[RetrievedDocument]) -> List[RetrievedDocument]:
 
     return filtered_docs
 
-
+@traceable(name="retrieval_node", tags=["agent:retrieval"])
 def retrieval_node(state: GraphState) -> Dict[str, Any]:
     """
     LangGraph node responsible for retrieving policy documents.
@@ -76,7 +76,13 @@ def retrieval_node(state: GraphState) -> Dict[str, Any]:
         }
 
     # Call retrieval tool
-    tool_result = policy_retrieval_tool.invoke({"query": retrieval_query})
+    tool_result = policy_retrieval_tool.invoke(
+        {"query": retrieval_query},
+        config={
+            "run_name": "policy_retrieval_tool",
+            "tags": ["tool", "retrieval"]
+        }
+    )
 
     raw_docs = tool_result.get("documents", [])
 

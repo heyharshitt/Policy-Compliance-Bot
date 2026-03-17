@@ -29,6 +29,7 @@ pydantic
 # Utilities
 tqdm
 numpy
+langsmith
 
 # Evaluation
 deepeval

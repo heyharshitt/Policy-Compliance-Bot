@@ -56,10 +56,16 @@ class RetrievedDocument(BaseModel):
     section: Optional[str]
     chunk_id: Optional[str]
 
-
 # ----------------------------
 # Compliance Reasoning Output
 # ----------------------------
+
+class PolicyReference(BaseModel):
+    """
+    Represents a cited policy document and optional section/subsection
+    """
+    source: str
+    section: Optional[str] = None
 
 class ComplianceResult(BaseModel):
     """
@@ -74,8 +80,9 @@ class ComplianceResult(BaseModel):
         description="Explanation of the compliance decision"
     )
 
-    policy_references: List[str] = Field(
-        description="List of cited policy sections or sources"
+    # Changed from List[str] -> List[PolicyReference]
+    policy_references: List[PolicyReference] = Field(
+        description="List of cited policy documents and sections"
     )
 
     confidence_score: float = Field(
@@ -91,9 +98,10 @@ class FinalResponse(BaseModel):
     """
     Final answer returned to the user
     """
-
     answer: str
-    citations: Optional[List[str]] = None
+    decision: Optional[str] = None
+    confidence_score: Optional[float] = None
+    citations: Optional[List[str]] = []  
 
 
 # ----------------------------

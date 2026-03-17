@@ -1,24 +1,39 @@
-from typing import Dict, Any, List
-
+from langsmith import traceable
 from policy_compliance_assistant.app.config.state import (
     GraphState,
-    FinalResponse
+    FinalResponse,
+    PolicyReference
 )
 
+from pathlib import Path
+from typing import List, Dict, Any
 
-def _format_citations(citations: List[str]) -> List[str]:
+def _format_citations(citations: List[PolicyReference]) -> List[str]:
     """
-    Normalize citations for response output.
+    Format citations for response output:
+    - Show document name only (remove path)
+    - Include section/subsection if available
     """
-
     if not citations:
         return []
 
-    unique = list(dict.fromkeys(citations))
+    seen = set()
+    formatted = []
 
-    return unique
+    for ref in citations:
+        file_name = Path(ref.source).name
+        if ref.section:
+            citation_str = f"{file_name} - Section: {ref.section}"
+        else:
+            citation_str = file_name
 
+        if citation_str not in seen:
+            seen.add(citation_str)
+            formatted.append(citation_str)
 
+    return formatted 
+
+@traceable(name="response_node", tags=["agent:response"])
 def response_node(state: GraphState) -> Dict[str, Any]:
     """
     Final response generation node.
@@ -107,7 +122,9 @@ def response_node(state: GraphState) -> Dict[str, Any]:
 
     return {
         "final_response": FinalResponse(
-            answer=answer,
+            answer=explanation,   # Only the main text
+            decision=decision,    # Add decision field
+            confidence_score=confidence,
             citations=citations if citations else None
         ),
         "reasoning_trace": reasoning_trace

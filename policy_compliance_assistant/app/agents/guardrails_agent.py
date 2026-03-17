@@ -13,7 +13,12 @@ from policy_compliance_assistant.app.agents.prompts.guardrails import GUARDRAIL_
 
 llm = ChatOpenAI(
     model=OPENAI_MODEL,
-    temperature=0
+    temperature=0,
+).with_config(
+    {
+        "run_name": "guardrails_llm",
+        "tags": ["agent:guardrails"]
+    }
 )
 
 structured_llm = llm.with_structured_output(GuardrailResult)
@@ -41,7 +46,11 @@ def guardrail_node(state: GraphState) -> Dict[str, Any]:
         [
             {"role": "system", "content": GUARDRAIL_PROMPT},
             {"role": "user", "content": context},
-        ]
+        ],
+        config={
+            "run_name": "guardrails_node",
+            "tags": ["node", "guardrails"]
+        }
     )
 
     reasoning_trace = state.get("reasoning_trace", [])
