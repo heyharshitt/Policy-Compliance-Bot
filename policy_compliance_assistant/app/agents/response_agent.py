@@ -4,16 +4,17 @@ from policy_compliance_assistant.app.config.state import (
     FinalResponse,
     PolicyReference
 )
-
 from pathlib import Path
 from typing import List, Dict, Any
+
 
 def _format_citations(citations: List[PolicyReference]) -> List[str]:
     """
     Format citations for response output:
     - Show document name only (remove path)
-    - Include section/subsection if available
+    - Include section if available
     """
+
     if not citations:
         return []
 
@@ -21,7 +22,11 @@ def _format_citations(citations: List[PolicyReference]) -> List[str]:
     formatted = []
 
     for ref in citations:
+        if not ref.source:
+            continue
+
         file_name = Path(ref.source).name
+
         if ref.section:
             citation_str = f"{file_name} - Section: {ref.section}"
         else:
@@ -31,19 +36,25 @@ def _format_citations(citations: List[PolicyReference]) -> List[str]:
             seen.add(citation_str)
             formatted.append(citation_str)
 
-    return formatted 
+    return formatted
+
 
 @traceable(name="response_node", tags=["agent:response"])
 def response_node(state: GraphState) -> Dict[str, Any]:
     """
     Final response generation node.
 
-    Converts compliance results into a user-facing response.
+    Handles:
+    - Guardrail blocked queries
+    - Retrieval failure
+    - Compliance-based responses
     """
 
     reasoning_trace = state.get("reasoning_trace", [])
 
     guardrail_result = state.get("guardrail_result")
+    retrieval_status = state.get("retrieval_status")
+    compliance_result = state.get("compliance_result")
 
     # -------------------------------------------------
     # Guardrail blocked query
@@ -70,10 +81,29 @@ def response_node(state: GraphState) -> Dict[str, Any]:
         }
 
     # -------------------------------------------------
-    # Compliance result
+    # Retrieval failure 
     # -------------------------------------------------
 
-    compliance_result = state.get("compliance_result")
+    if retrieval_status in ["empty", "error"] and not compliance_result:
+
+        reasoning_trace.append(
+            "Retrieval failed. Generating fallback response without policy grounding."
+        )
+
+        return {
+            "final_response": FinalResponse(
+                answer=(
+                    "I could not find relevant policy information to answer your question. "
+                    "Please try rephrasing your query or provide more specific details."
+                ),
+                citations=None
+            ),
+            "reasoning_trace": reasoning_trace
+        }
+
+    # -------------------------------------------------
+    # Missing compliance result
+    # -------------------------------------------------
 
     if not compliance_result:
 
@@ -89,29 +119,27 @@ def response_node(state: GraphState) -> Dict[str, Any]:
             "reasoning_trace": reasoning_trace
         }
 
+    # -------------------------------------------------
+    # Normal compliance response
+    # -------------------------------------------------
+
     decision = compliance_result.decision
     explanation = compliance_result.explanation
     confidence = compliance_result.confidence_score
     citations = _format_citations(compliance_result.policy_references)
 
-    # -------------------------------------------------
     # Decision formatting
-    # -------------------------------------------------
 
     if decision == "ALLOWED":
-
         header = "✅ Allowed"
 
     elif decision == "NOT_ALLOWED":
-
         header = "❌ Not Allowed"
 
     elif decision == "CONDITIONALLY_ALLOWED":
-
         header = "⚠️ Conditionally Allowed"
 
     else:
-
         header = "ℹ️ Insufficient Information"
 
     answer = f"{header}\n\n{explanation}\n\nConfidence Score: {confidence:.2f}"
@@ -122,8 +150,8 @@ def response_node(state: GraphState) -> Dict[str, Any]:
 
     return {
         "final_response": FinalResponse(
-            answer=explanation,   # Only the main text
-            decision=decision,    # Add decision field
+            answer=answer,  # ✅ FIXED (was explanation before)
+            decision=decision,
             confidence_score=confidence,
             citations=citations if citations else None
         ),

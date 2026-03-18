@@ -1,0 +1,415 @@
+
+# 🧠 Policy Compliance Intelligence Assistant
+
+An **AI-powered, multi-agent policy compliance system** designed for enterprise-grade reasoning over internal policy documents.
+
+This system goes beyond simple Q&A by combining:
+
+- Multi-agent orchestration
+- Hybrid Retrieval-Augmented Generation (RAG)
+- Structured outputs
+- Deterministic workflows using LangGraph
+
+---
+
+# 🚀 Features
+
+- 🧩 **Multi-Agent Architecture** (LangGraph-based)
+- 🔍 **Hybrid Retrieval** (FAISS + BM25)
+- 📄 **Policy-aware reasoning** (DOCX corpus)
+- 🧠 **Structured Outputs with Pydantic**
+- 🛡️ **Guardrails & Input Validation**
+- 📊 **Evaluation with DeepEval**
+- ⚡ **FastAPI backend**
+- 🖥️ **Streamlit UI**
+
+---
+
+# 📦 Project Structure
+
+```
+
+policy_compliance_assistant/
+│
+├── app/
+│   ├── agents/            # All LangGraph agents
+│   ├── api/               # FastAPI routes & schemas
+│   ├── config/            # Settings, state, mappings
+│   ├── evaluation/        # DeepEval integration
+│   ├── graph/             # LangGraph workflow
+│   ├── ingestion/         # DOCX loading & chunking
+│   ├── retrieval/         # BM25, FAISS, hybrid search
+│   └── tools/             # Retrieval tools abstraction
+│
+├── raw_data/              # Policy documents (.docx)
+├── vector_store/          # FAISS index
+├── ui/                    # Streamlit frontend
+├── tests/
+├── requirements.txt
+
+````
+
+---
+
+# ⚙️ Project Setup
+
+## 1. Clone the Repository
+
+```bash
+git clone <your-repo-url>
+cd policy_compliance_assistant
+````
+
+---
+
+## 2. Create Virtual Environment
+
+```bash
+python3 -m venv venv
+source venv/bin/activate
+```
+
+---
+
+## 3. Install Dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+---
+
+## 4. Ingest Policy Documents
+
+Ensure `.docx` files exist in:
+
+```
+raw_data/
+```
+
+Run ingestion pipeline:
+
+```bash
+python -m policy_compliance_assistant.app.ingestion.ingest_pipeline
+```
+
+This will:
+
+* Load documents
+* Chunk them (file-wise)
+* Generate embeddings
+* Store in FAISS (`vector_store/`)
+
+---
+
+## 5. Run FastAPI Server
+
+```bash
+uvicorn policy_compliance_assistant.app.api.main:app --reload
+```
+
+API will be available at:
+
+```
+http://localhost:8000
+```
+
+---
+
+## 6. Run Streamlit UI
+
+```bash
+streamlit run policy_compliance_assistant/ui/streamlit_app.py
+```
+
+---
+
+# 🧠 System Architecture
+
+## High-Level Overview
+
+```
+User Query
+   ↓
+FastAPI Endpoint (/compliance)
+   ↓
+LangGraph Workflow
+   ↓
+Multi-Agent Pipeline
+   ↓
+Hybrid Retrieval (FAISS + BM25)
+   ↓
+Policy Reasoning
+   ↓
+Structured Response (JSON)
+```
+
+---
+
+## Core Components
+
+### 🔹 Multi-Agent System
+
+A pipeline of specialized agents instead of a single LLM call.
+
+### 🔹 Retrieval Layer
+
+* FAISS → semantic similarity
+* BM25 → keyword precision
+* Hybrid ranking → best results
+
+### 🔹 Structured State
+
+* Central `GraphState` (Pydantic)
+* All agents read/write to shared state
+
+### 🔹 API Layer
+
+* FastAPI-based microservice
+* `/compliance` endpoint
+* Guardrails integration
+
+---
+
+# 🔄 LangGraph Agent Workflow
+
+## Execution Flow
+
+```
+START
+  ↓
+Guardrails Agent
+  ↓
+Query Agent
+  ↓
+Retrieval Agent
+  ↓
+Reasoning Agent
+  ↓
+Response Agent
+END
+```
+
+---
+
+## 🛡️ 1. Guardrails Agent
+
+**Purpose:**
+
+* Validate user input
+* Enforce domain constraints
+
+**Responsibilities:**
+
+* Reject irrelevant queries
+* Prevent prompt injection
+* Normalize input
+
+---
+
+## 🧠 2. Query Agent
+
+**Purpose:**
+
+* Transform raw query into structured form
+
+**Outputs may include:**
+
+* Refined query
+* Keywords
+* Intent
+
+---
+
+## 🔍 3. Retrieval Agent
+
+**Uses:**
+
+* `policy_retrieval_tool`
+
+**Pipeline:**
+
+```
+Query →
+   BM25 Search
+ + Vector Search (FAISS)
+ → Hybrid Ranking
+ → Top-K Chunks
+```
+
+**Output:**
+
+* Relevant policy chunks
+* Metadata (source documents)
+
+---
+
+## 🧠 4. Reasoning Agent
+
+**Purpose:**
+
+* Core compliance decision-making
+
+**Input:**
+
+* Query
+* Retrieved policy context
+
+**Output:**
+
+* Compliance decision
+* Justification
+* Supporting evidence
+
+---
+
+## 🧾 5. Response Agent
+
+**Purpose:**
+
+* Format final structured response
+
+**Output Schema:**
+
+* Answer
+* Explanation
+* Citations
+
+---
+
+# 🧱 Ingestion Pipeline
+
+## Steps
+
+1. Load DOCX files
+2. Chunk documents
+
+   * File-wise chunking
+   * `chunk_size = 800`
+   * `overlap = 150`
+3. Generate embeddings
+4. Store in FAISS
+
+---
+
+# 🔎 Retrieval System
+
+## Components
+
+### 🔹 Vector Search
+
+* FAISS index
+* Semantic similarity
+
+### 🔹 BM25 Search
+
+* Keyword-based retrieval
+* Handles exact legal/policy terms
+
+### 🔹 Hybrid Search
+
+* Combines both methods
+* Produces final ranked results
+
+---
+
+# 🧠 Key Design Decisions
+
+## ✅ Multi-Agent vs Single LLM
+
+**Why:**
+
+* Better observability
+* Agent-level debugging
+* Explainability for compliance
+
+---
+
+## ✅ Structured Outputs (Pydantic)
+
+**Why:**
+
+* Prevents malformed responses
+* Enables validation
+* Supports evaluation
+
+---
+
+## ✅ File-wise Chunking
+
+**Why:**
+
+* Avoids cross-policy contamination
+* Ensures accurate retrieval
+* Critical for legal/compliance systems
+
+---
+
+## ✅ Hybrid Retrieval (BM25 + FAISS)
+
+**Why:**
+
+* Vector → semantic understanding
+* BM25 → exact terminology
+* Combined → higher accuracy
+
+---
+
+## ✅ Guardrails Layer
+
+**Why:**
+
+* Input validation
+* Domain enforcement
+* Security against prompt injection
+
+---
+
+## ✅ Tool-Based Retrieval
+
+**Why:**
+
+* Decouples retrieval from agents
+* Enables easy replacement (e.g., ElasticSearch)
+
+---
+
+## ✅ LangGraph over Traditional Agents
+
+**Why:**
+
+* Deterministic execution
+* Explicit state transitions
+* Production reliability
+
+---
+
+## ✅ Centralized Graph State
+
+**Why:**
+
+* Traceability
+* Easier debugging
+* Clean data flow
+
+---
+
+## ✅ Controlled Corpus (No Web Scraping)
+
+**Why:**
+
+* Trusted data sources
+* Auditability
+* Avoids legal risks
+
+---
+
+# 📌 Future Improvements
+
+* Add ElasticSearch-based retrieval
+* UI enhancements (chat history, explanations)
+* Policy versioning
+* Role-based access control
+* Real-time evaluation dashboard
+
+---

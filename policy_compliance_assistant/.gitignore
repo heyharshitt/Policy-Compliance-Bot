@@ -84,3 +84,6 @@ temp/
 *.bak
 *.Identifier
 
+.deepeval/
+a.txt
+a.md

@@ -11,8 +11,13 @@ from policy_compliance_assistant.app.graph.graph import (
     policy_compliance_graph
 )
 
+from policy_compliance_assistant.app.api.formatter import (
+    format_graph_response
+)
+
 
 router = APIRouter(prefix="/compliance", tags=["Compliance"])
+
 
 @router.post("/check", response_model=ComplianceResponse)
 def check_compliance(request: QueryRequest):
@@ -25,9 +30,9 @@ def check_compliance(request: QueryRequest):
 
     if not is_valid:
         return ComplianceResponse(
+            status="BLOCKED",
             answer=f"⚠️ {reason}",
-            citations=None,
-            status="BLOCKED"
+            citations=None
         )
 
     # -------------------------------------------------
@@ -42,25 +47,21 @@ def check_compliance(request: QueryRequest):
             }
         )
 
-        final_response = result.get("final_response")
+        formatted = format_graph_response(result)
 
-        if not final_response:
-            return ComplianceResponse(
-                answer="Unable to determine compliance due to internal processing issue.",
-                citations=None,
-                status="ERROR"
-            )
+        # -------------------------------------------
+        # 🔍 Debug Toggle
+        # -------------------------------------------
 
-        return ComplianceResponse(
-            answer=final_response.answer,
-            citations=final_response.citations,
-            status="SUCCESS"
-        )
+        if not request.debug:
+            formatted.pop("reasoning_trace", None)
 
-    except Exception:
+        return ComplianceResponse(**formatted)
+
+    except Exception as e:
 
         return ComplianceResponse(
+            status="ERROR",
             answer="An unexpected error occurred while processing your request.",
-            citations=None,
-            status="ERROR"
+            citations=None
         )

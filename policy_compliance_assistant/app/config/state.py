@@ -90,6 +90,65 @@ class ComplianceResult(BaseModel):
     )
 
 
+
+# ----------------------------
+# Policy Interpretation Output
+# ----------------------------
+
+class PolicyInterpretation(BaseModel):
+    """
+    Extracted meaning from retrieved policies relevant to the query
+    """
+
+    key_points: List[str] = Field(
+        description="Key policy rules relevant to the query"
+    )
+
+    obligations: List[str] = Field(
+        description="What the user must do according to policy"
+    )
+
+    prohibitions: List[str] = Field(
+        description="What is explicitly not allowed"
+    )
+
+
+# ----------------------------
+# Risk Assessment Output
+# ----------------------------
+
+class RiskAssessment(BaseModel):
+    """
+    Evaluates severity of potential compliance violation
+    """
+
+    risk_level: str = Field(
+        description="LOW, MEDIUM, HIGH"
+    )
+
+    risk_summary: str = Field(
+        description="Explanation of potential risk"
+    )
+
+
+# ----------------------------
+# Recommendation Output
+# ----------------------------
+
+class RecommendationResult(BaseModel):
+    """
+    Suggested actions for compliance
+    """
+
+    recommendations: List[str] = Field(
+        description="List of recommended compliant actions"
+    )
+
+    escalation_required: bool = Field(
+        description="Whether issue should be escalated"
+    )
+
+
 # ----------------------------
 # Final Response Schema
 # ----------------------------
@@ -136,3 +195,20 @@ class GraphState(TypedDict):
 
     # optional reasoning trace
     reasoning_trace: Optional[List[str]]
+
+    # # evaluation results
+    # evaluation_result: Optional[dict]
+
+    # interpretation output
+    policy_interpretation: Optional[PolicyInterpretation]
+
+    # risk assessment
+    risk_assessment: Optional[RiskAssessment]
+
+    # recommendations
+    recommendation_result: Optional[RecommendationResult]
+    # control flow
+    retrieval_status: Optional[str]  # "success" | "empty" | "error"
+    retry_count: Optional[int]
+
+    use_metadata_filter: Optional[bool]

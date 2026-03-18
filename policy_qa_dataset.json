@@ -1,0 +1,818 @@
+[
+  {
+    "query": "Can I dispose of confidential documents in the regular trash if I have not received training on media sanitization?",
+    "expected_output": "No, confidential material must be destroyed only by authorized and trained personnel.",
+    "expected_decision": "NOT_ALLOWED",
+    "relevant_policies": [
+      "Sanitization-Secure-Disposal-Standard.docx"
+    ]
+  },
+  {
+    "query": "Is it acceptable to use a service provider for the destruction of sensitive information?",
+    "expected_output": "Yes, but the service provider must follow the standard and the entity must ensure that maintenance or contractual agreements are in place to protect confidentiality.",
+    "expected_decision": "CONDITIONALLY_ALLOWED",
+    "relevant_policies": [
+      "Sanitization-Secure-Disposal-Standard.docx"
+    ]
+  },
+  {
+    "query": "What should I do with a hard drive that I no longer need and will not be reused?",
+    "expected_output": "The hard drive should undergo physical destruction as it will not be reused at all.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Sanitization-Secure-Disposal-Standard.docx"
+    ]
+  },
+  {
+    "query": "Can I perform maintenance on a printer without notifying the IT Department?",
+    "expected_output": "No, all maintenance activities must be approved and monitored by the IT Department.",
+    "expected_decision": "NOT_ALLOWED",
+    "relevant_policies": [
+      "Maintenance-Policy.docx"
+    ]
+  },
+  {
+    "query": "Is it necessary to sanitize equipment before sending it for off-site maintenance?",
+    "expected_output": "Yes, equipment must be sanitized to remove all information from associated media prior to removal for off-site maintenance.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Maintenance-Policy.docx"
+    ]
+  },
+  {
+    "query": "Do I need to check security controls after maintenance has been performed?",
+    "expected_output": "Yes, all potentially impacted security controls must be verified to ensure they are functioning properly following maintenance or repair actions.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Maintenance-Policy.docx"
+    ]
+  },
+  {
+    "query": "Who is responsible for maintaining the list of individuals with authorized access to the facilities?",
+    "expected_output": "The IT Department is responsible for developing, approving, and maintaining the list of individuals with authorized access.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Physical-and-Environmental-Protection-Policy.docx"
+    ]
+  },
+  {
+    "query": "What should be done if an individual's access to the facility is no longer required?",
+    "expected_output": "The IT Department should remove the individual from the facility access list.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Physical-and-Environmental-Protection-Policy.docx"
+    ]
+  },
+  {
+    "query": "Are visitors allowed to access the facility without being escorted?",
+    "expected_output": "No, visitors must be escorted and their activity monitored in specified areas.",
+    "expected_decision": "NOT_ALLOWED",
+    "relevant_policies": [
+      "Physical-and-Environmental-Protection-Policy.docx"
+    ]
+  },
+  {
+    "query": "Is it necessary to include security activities in every phase of the SDLC?",
+    "expected_output": "Yes, security is a requirement that must be included within every phase of a system development life cycle.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Secure-System-Development-Life-Cycle-Standard.docx"
+    ]
+  },
+  {
+    "query": "What are the consequences of failing to identify security requirements early in the SDLC?",
+    "expected_output": "Failure to identify security requirements early can lead to project delivery delays, deployment of an inadequate system, and even project abandonment.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Secure-System-Development-Life-Cycle-Standard.docx"
+    ]
+  },
+  {
+    "query": "Do security activities need to be documented within the information security plan?",
+    "expected_output": "Yes, security activities must be documented or referenced within an associated information security plan, and the documentation must be retained for auditing purposes.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Secure-System-Development-Life-Cycle-Standard.docx"
+    ]
+  },
+  {
+    "query": "Can I transport digital media outside of controlled areas without any documentation?",
+    "expected_output": "No, you must document activities associated with the transport of information system media.",
+    "expected_decision": "NOT_ALLOWED",
+    "relevant_policies": [
+      "Media-Protection-Policy.docx"
+    ]
+  },
+  {
+    "query": "Is it permissible to use unapproved security safeguards on entity-owned equipment for certain types of media?",
+    "expected_output": "No, the use of unapproved security safeguards on entity-owned equipment is prohibited.",
+    "expected_decision": "NOT_ALLOWED",
+    "relevant_policies": [
+      "Media-Protection-Policy.docx"
+    ]
+  },
+  {
+    "query": "What should I do with media before disposal or release for reuse?",
+    "expected_output": "You must sanitize the media prior to disposal, release out of organizational control, or release for reuse using the specified standard.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Media-Protection-Policy.docx"
+    ]
+  },
+  {
+    "query": "What should the IT Department do if they identify new threats and vulnerabilities?",
+    "expected_output": "Update the risk assessment quarterly or whenever there are significant changes to the information system or environment of operation.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Risk-Assessment-Policy.docx"
+    ]
+  },
+  {
+    "query": "How often should the IT Department conduct vulnerability scans?",
+    "expected_output": "Quarterly and/or randomly, and when new vulnerabilities potentially affecting the system/applications are identified and reported.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Risk-Assessment-Policy.docx"
+    ]
+  },
+  {
+    "query": "Is it necessary to document the security controls in the security plan?",
+    "expected_output": "Yes, the security controls must be documented in the security plan for the information system.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Risk-Assessment-Policy.docx"
+    ]
+  },
+  {
+    "query": "Who is responsible for patch management within our organization?",
+    "expected_output": "An individual or group within IT operations must be assigned to be responsible for patch management.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Patch-Management-Standard.docx"
+    ]
+  },
+  {
+    "query": "Can we outsource our patch management responsibilities?",
+    "expected_output": "Yes, but service level agreements must be in place that address the requirements of the standard and outline responsibilities for patching.",
+    "expected_decision": "CONDITIONALLY_ALLOWED",
+    "relevant_policies": [
+      "Patch-Management-Standard.docx"
+    ]
+  },
+  {
+    "query": "What should be done if a patch is not applied by a third-party service provider?",
+    "expected_output": "Entities must verify that the patches have been applied by the third party.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Patch-Management-Standard.docx"
+    ]
+  },
+  {
+    "query": "What is the purpose of the Security Assessment and Authorization Policy?",
+    "expected_output": "To ensure security controls in information systems and the environments in which those systems operate as part of initial and ongoing security authorizations, annual assessments, continuous monitoring, and system development life cycle activities.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Security-Assessment-and-Authorization-Policy.docx"
+    ]
+  },
+  {
+    "query": "Who is required to comply with the Security Assessment and Authorization Policy?",
+    "expected_output": "All departments and users of IT resources and assets.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Security-Assessment-and-Authorization-Policy.docx"
+    ]
+  },
+  {
+    "query": "How often should the security assessment and authorization policy and procedures be reviewed and updated?",
+    "expected_output": "[entity defined frequency]",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Security-Assessment-and-Authorization-Policy.docx"
+    ]
+  },
+  {
+    "query": "What is the purpose of the Information Security Risk Management standard?",
+    "expected_output": "The purpose of the Information Security Risk Management standard is to ensure that any risk to confidentiality, integrity, and availability is identified, analyzed, and maintained at acceptable levels, allowing management to prioritize and focus on areas that pose the greatest impact to critical and sensitive information assets.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Information-Security-Risk-Management-Standard.docx"
+    ]
+  },
+  {
+    "query": "Are all systems and processes that support business functions required to undergo risk assessments?",
+    "expected_output": "Yes, as per the Information Security Policy, any system or process that supports business functions must be appropriately managed for risk and undergo risk assessments as part of its life cycle.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Information-Security-Risk-Management-Standard.docx"
+    ]
+  },
+  {
+    "query": "Can an entity completely eliminate risk according to the Information Security Risk Management standard?",
+    "expected_output": "No, it should be noted that an entity can never completely eliminate risk, but can take steps to manage risk.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Information-Security-Risk-Management-Standard.docx"
+    ]
+  },
+  {
+    "query": "Are all hosts and networking equipment required to perform security log generation for all components?",
+    "expected_output": "Yes, all hosts and networking equipment must perform security log generation for all components.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Security-Logging-Standard.docx"
+    ]
+  },
+  {
+    "query": "What should happen when non-revolving log storage reaches 90% capacity?",
+    "expected_output": "A warning must be issued when non-revolving log storage reaches 90% capacity.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Security-Logging-Standard.docx"
+    ]
+  },
+  {
+    "query": "Is it necessary for individual workstations to transfer logs to a consolidated log infrastructure?",
+    "expected_output": "Individual workstations must have the ability to transfer logs to a consolidated log infrastructure, if needed.",
+    "expected_decision": "CONDITIONALLY_ALLOWED",
+    "relevant_policies": [
+      "Security-Logging-Standard.docx"
+    ]
+  },
+  {
+    "query": "What is the purpose of the Auditing and Accountability Policy?",
+    "expected_output": "To ensure that Information Technology (IT) resources and information systems are established with effective security controls and control enhancements that reflect applicable federal and state laws, Executive Orders, directives, regulations, policies, standards, and guidance.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Auditing-and-Accountability-Policy.docx"
+    ]
+  },
+  {
+    "query": "Who is responsible for determining the auditable events within the information system?",
+    "expected_output": "The information systems owners, in cooperation with audits and IT.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Auditing-and-Accountability-Policy.docx"
+    ]
+  },
+  {
+    "query": "How often should the organization review and update the audited events?",
+    "expected_output": "[entity defined frequency]",
+    "expected_decision": "CONDITIONALLY_ALLOWED",
+    "relevant_policies": [
+      "Auditing-and-Accountability-Policy.docx"
+    ]
+  },
+  {
+    "query": "What is the primary purpose of the Cyber Incident Response standard?",
+    "expected_output": "The primary purpose is to outline the general steps for responding to computer security incidents, including identifying stakeholders, establishing their roles, and describing incident types and severity levels.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Cyber-Incident-Response-Standard.docx"
+    ]
+  },
+  {
+    "query": "Who is responsible for overall coordination of incident response within the organization?",
+    "expected_output": "The Chief Information Security Officer (CISO) or his/her designee is responsible for overall coordination of incident response.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Cyber-Incident-Response-Standard.docx"
+    ]
+  },
+  {
+    "query": "What are the goals of incident response as outlined in the standard?",
+    "expected_output": "The goals include confirming whether an incident occurred, providing a defined notification process, minimizing disruption to network operations, and preventing future incidents.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Cyber-Incident-Response-Standard.docx"
+    ]
+  },
+  {
+    "query": "Can I alter the secure configuration profile for a system without consulting the Information Security Officer?",
+    "expected_output": "No, alterations to the profile must be based on business need, policy or standard compliance, developed in consultation with the Information Security Officer.",
+    "expected_decision": "NOT_ALLOWED",
+    "relevant_policies": [
+      "Secure-Configuration-Standard.docx"
+    ]
+  },
+  {
+    "query": "Is it acceptable to perform the initial setup of a new system in an operational environment?",
+    "expected_output": "No, the initial setup, software installation, and security configuration of new systems must be performed in a secure environment isolated from other operational systems.",
+    "expected_decision": "NOT_ALLOWED",
+    "relevant_policies": [
+      "Secure-Configuration-Standard.docx"
+    ]
+  },
+  {
+    "query": "Do changes to configurations need to be tested before implementation?",
+    "expected_output": "Yes, changes to configurations must be formally identified, proposed, reviewed, analyzed for security impact, tested, and approved prior to implementation.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Secure-Configuration-Standard.docx"
+    ]
+  },
+  {
+    "query": "Who is responsible for leading the Computer Emergency Response Team (CCERT)?",
+    "expected_output": "The CCERT shall be led by the Chief Information Security Officer (CISO) or the Chief Information Officer or their equivalent when the CISO is not available.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Computer-Security-Threat-Response-Policy.docx"
+    ]
+  },
+  {
+    "query": "What is the minimum requirement for each department's Departmental Computer Emergency Response Procedures?",
+    "expected_output": "Creating an incident response policy and plan, developing procedures for performing incident handling and reporting, setting guidelines for communicating with outside parties regarding incidents, selecting a team structure and staffing mode, establishing relationships and lines of communication.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Computer-Security-Threat-Response-Policy.docx"
+    ]
+  },
+  {
+    "query": "What should DCERT representatives do upon the activation of their team?",
+    "expected_output": "All DCERT representatives shall report directly to the DISO for the duration of the DCERT activation.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Computer-Security-Threat-Response-Policy.docx"
+    ]
+  },
+  {
+    "query": "Can I install any application on my personal mobile device that accesses the entity's network?",
+    "expected_output": "No, only approved applications may be installed and run on mobile devices that access the entity's network.",
+    "expected_decision": "NOT_ALLOWED",
+    "relevant_policies": [
+      "Mobile-Device-Security.docx"
+    ]
+  },
+  {
+    "query": "What should happen to entity information on my mobile device after 10 incorrect authentication attempts?",
+    "expected_output": "Entity information must be removed or rendered inaccessible from mobile devices after no more than 10 incorrect authentication attempts.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Mobile-Device-Security.docx"
+    ]
+  },
+  {
+    "query": "Is it permissible for my mobile device to access the private network if it has been jailbroken?",
+    "expected_output": "No, mobile devices may not access private networks unless their operating environment integrity is verified and they have not been rooted or jailbroken.",
+    "expected_decision": "NOT_ALLOWED",
+    "relevant_policies": [
+      "Mobile-Device-Security.docx"
+    ]
+  },
+  {
+    "query": "Can I use SHA-1 hashing algorithm for digital signatures under this policy?",
+    "expected_output": "SHA-1 provides a certain amount of security strength but does not meet all security requirements for keyed-hash functions such as HMAC SHA-1.",
+    "expected_decision": "NOT_ALLOWED",
+    "relevant_policies": [
+      "Encryption-Standard.docx"
+    ]
+  },
+  {
+    "query": "Are there any restrictions on exporting encryption technologies to foreign nationals?",
+    "expected_output": "Yes, the U.S. Government restricts the export, disclosure, or release of encryption technologies to foreign countries or foreign nationals, including deemed exports.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Encryption-Standard.docx"
+    ]
+  },
+  {
+    "query": "Is it permissible to use proprietary encryption algorithms that are outdated?",
+    "expected_output": "No, the use of outdated, cryptographically broken, proprietary encryption algorithms is not allowed.",
+    "expected_decision": "NOT_ALLOWED",
+    "relevant_policies": [
+      "Encryption-Standard.docx"
+    ]
+  },
+  {
+    "query": "Can I access shared system resources without any restrictions?",
+    "expected_output": "No, unauthorized and unintended information transfer via shared system resources is prevented.",
+    "expected_decision": "NOT_ALLOWED",
+    "relevant_policies": [
+      "System-and-Communications-Protection-Policy.docx"
+    ]
+  },
+  {
+    "query": "Is it permissible to combine user functionality with information system management functionality?",
+    "expected_output": "No, user functionality must be separated from information system management functionality either logically or physically.",
+    "expected_decision": "NOT_ALLOWED",
+    "relevant_policies": [
+      "System-and-Communications-Protection-Policy.docx"
+    ]
+  },
+  {
+    "query": "What measures are in place to protect against denial of service attacks?",
+    "expected_output": "The information system protects against or limits the effects of defined types of denial of service attacks by employing specific security safeguards.",
+    "expected_decision": "CONDITIONALLY_ALLOWED",
+    "relevant_policies": [
+      "System-and-Communications-Protection-Policy.docx"
+    ]
+  },
+  {
+    "query": "Can I create a new information system account without approval from the system owner?",
+    "expected_output": "No, you must obtain approval from the system owner before creating a new information system account.",
+    "expected_decision": "NOT_ALLOWED",
+    "relevant_policies": [
+      "Access-Control-Policy.docx"
+    ]
+  },
+  {
+    "query": "What should I do if I notice that an account is no longer required?",
+    "expected_output": "You should notify the account manager when an account is no longer required.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Access-Control-Policy.docx"
+    ]
+  },
+  {
+    "query": "Are temporary accounts automatically disabled after use?",
+    "expected_output": "Yes, the information system automatically disables temporary accounts after usage.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Access-Control-Policy.docx"
+    ]
+  },
+  {
+    "query": "What should the IT Department do to maintain the baseline configuration of information systems?",
+    "expected_output": "The IT Department shall develop, document, and maintain under configuration control a current baseline configuration of information systems, review and update it at defined frequencies, and retain one previous version for rollback.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Configuration-Management-Policy.docx"
+    ]
+  },
+  {
+    "query": "How often should the baseline configuration be reviewed and updated?",
+    "expected_output": "The baseline configuration should be reviewed and updated at an entity defined frequency and when required as a result of defined circumstances.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Configuration-Management-Policy.docx"
+    ]
+  },
+  {
+    "query": "What is required before implementing changes to the information system?",
+    "expected_output": "Changes to the information system must be tested, validated, and documented before being implemented on the operational system.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Configuration-Management-Policy.docx"
+    ]
+  },
+  {
+    "query": "Can I use my personal USB drive to transfer files on the organization's IT resources?",
+    "expected_output": "No, the organization may restrict user ability to attach personal devices to the IT resources.",
+    "expected_decision": "NOT_ALLOWED",
+    "relevant_policies": [
+      "Acceptable-Use-of-Information-Technology-Resources-Policy.docx"
+    ]
+  },
+  {
+    "query": "Will my use of the organization's IT resources be monitored?",
+    "expected_output": "Yes, any use may be monitored, intercepted, recorded, and accessed by authorized personnel.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Acceptable-Use-of-Information-Technology-Resources-Policy.docx"
+    ]
+  },
+  {
+    "query": "Is it permissible to access non-work-related websites during work hours?",
+    "expected_output": "No, the organization may block access to certain websites not serving legitimate business purposes.",
+    "expected_decision": "NOT_ALLOWED",
+    "relevant_policies": [
+      "Acceptable-Use-of-Information-Technology-Resources-Policy.docx"
+    ]
+  },
+  {
+    "query": "What should the IT Department do if they identify a flaw in the information system?",
+    "expected_output": "The IT Department shall identify, report, and correct information system flaws.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "System-and-Information-Integrity-Policy.docx"
+    ]
+  },
+  {
+    "query": "How often should malicious code protection mechanisms perform scans of the information system?",
+    "expected_output": "Malicious code protection mechanisms should perform periodic scans of the information system at an entity defined frequency.",
+    "expected_decision": "CONDITIONALLY_ALLOWED",
+    "relevant_policies": [
+      "System-and-Information-Integrity-Policy.docx"
+    ]
+  },
+  {
+    "query": "Is it permissible to delay the installation of security-relevant software updates?",
+    "expected_output": "No, the IT Department must install security-relevant software and firmware updates within the entity defined time period of the release of the updates.",
+    "expected_decision": "NOT_ALLOWED",
+    "relevant_policies": [
+      "System-and-Information-Integrity-Policy.docx"
+    ]
+  },
+  {
+    "query": "What is the purpose of the System and Services Acquisition Policy?",
+    "expected_output": "To ensure that Information Technology (IT) resources and information systems are acquired with security requirements to meet the information systems mission and business objectives.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "System-and-Services-Acquisition-Policy.docx"
+    ]
+  },
+  {
+    "query": "Who is responsible for determining information security requirements for an information system?",
+    "expected_output": "The IT Department, in direct guidance and association with the information system owner.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "System-and-Services-Acquisition-Policy.docx"
+    ]
+  },
+  {
+    "query": "Is it necessary to establish a line item for information security in organizational programming and budgeting documentation?",
+    "expected_output": "Yes, it is necessary to establish a discrete line item for information security in organizational programming and budgeting documentation.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "System-and-Services-Acquisition-Policy.docx"
+    ]
+  },
+  {
+    "query": "What should be done to an employee's information system access upon termination?",
+    "expected_output": "Information system access should be disabled within [entity defined time period].",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Personnel-Security-Policy.docx"
+    ]
+  },
+  {
+    "query": "How often should position risk designations be reviewed and updated?",
+    "expected_output": "Position risk designations should be reviewed and updated [entity defined frequency].",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Personnel-Security-Policy.docx"
+    ]
+  },
+  {
+    "query": "Are there specific criteria for screening individuals before granting access to information systems?",
+    "expected_output": "Yes, screening criteria must be established for individuals filling positions with assigned risk designations.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Personnel-Security-Policy.docx"
+    ]
+  },
+  {
+    "query": "What are the minimum information security requirements that I must follow according to the IT policy?",
+    "expected_output": "You must achieve the security levels required by the IT policy, which defines mandatory minimum information security requirements.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Information-Security-Policy.docx"
+    ]
+  },
+  {
+    "query": "Can I exceed the security requirements outlined in the IT policy?",
+    "expected_output": "Yes, you may exceed the security requirements based on individual business needs and specific legal and federal requirements.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Information-Security-Policy.docx"
+    ]
+  },
+  {
+    "query": "Does the IT policy apply to systems managed by third parties?",
+    "expected_output": "Yes, the policy encompasses all systems for which the entity has administrative responsibility, including those managed or hosted by third parties.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Information-Security-Policy.docx"
+    ]
+  },
+  {
+    "query": "Can I access the company's internal resources using my personal laptop while working from home?",
+    "expected_output": "Yes, remote access is allowed from personally-owned devices at the discretion of the entity and in accordance with the standards.",
+    "expected_decision": "CONDITIONALLY_ALLOWED",
+    "relevant_policies": [
+      "Remote-Access-Standard.docx"
+    ]
+  },
+  {
+    "query": "Is it permissible to leave my remote access session open for more than 24 hours?",
+    "expected_output": "No, remote access sessions must not last any longer than 24 hours.",
+    "expected_decision": "NOT_ALLOWED",
+    "relevant_policies": [
+      "Remote-Access-Standard.docx"
+    ]
+  },
+  {
+    "query": "What should I do if I notice an unauthorized remote connection to my system?",
+    "expected_output": "You must report it immediately as the entity must monitor for unauthorized remote connections and take appropriate incident response action.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Remote-Access-Standard.docx"
+    ]
+  },
+  {
+    "query": "What is the purpose of the Authentication Tokens standard?",
+    "expected_output": "The purpose of this standard is to list the appropriate authentication tokens that can be used with systems developed or operated that require authenticated access depending on the Authenticator Assurance Level (AAL). This document also provides the requirements for management of those authentication devices.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Authentication-Tokens-Standard.docx"
+    ]
+  },
+  {
+    "query": "What is required for authentication at Authenticator Assurance Level 2 (AAL2)?",
+    "expected_output": "AAL2 requires proof of possession and control of two distinct authentication factors (multi-factor) through secure authentication protocol(s). Approved cryptographic techniques, as defined in the Encryption Standard are required at AAL2 and above.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Authentication-Tokens-Standard.docx"
+    ]
+  },
+  {
+    "query": "Can I use a single-factor authentication method at Authenticator Assurance Level 1 (AAL1)?",
+    "expected_output": "Yes, AAL1 requires either single-factor (e.g. password) or multi-factor (e.g. password + token) authentication using a wide range of available authentication technologies.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Authentication-Tokens-Standard.docx"
+    ]
+  },
+  {
+    "query": "What type of authentication is required for network access to privileged accounts?",
+    "expected_output": "Multifactor authentication is required for network access to privileged accounts.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Identification-and-Authentication-Policy.docx"
+    ]
+  },
+  {
+    "query": "Are users required to use multifactor authentication for local access to non-privileged accounts?",
+    "expected_output": "No, multifactor authentication is required for local access to privileged accounts, not non-privileged accounts.",
+    "expected_decision": "NOT_ALLOWED",
+    "relevant_policies": [
+      "Identification-and-Authentication-Policy.docx"
+    ]
+  },
+  {
+    "query": "What must information systems do to verify Personal Identity Verification (PIV) credentials?",
+    "expected_output": "Information systems must accept and electronically verify Personal Identity Verification (PIV) credentials.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Identification-and-Authentication-Policy.docx"
+    ]
+  },
+  {
+    "query": "When should new users receive security awareness training?",
+    "expected_output": "New users should receive security awareness training as part of their initial training.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Security-Awareness-and-Training-Policy.docx"
+    ]
+  },
+  {
+    "query": "What should the content of the security awareness training include?",
+    "expected_output": "The content should include a basic understanding of the need for information security, user actions to maintain security, and how to respond to suspected security incidents.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Security-Awareness-and-Training-Policy.docx"
+    ]
+  },
+  {
+    "query": "Is role-based security training required for personnel with assigned security roles?",
+    "expected_output": "Yes, role-based security training is required before authorizing access to the information system or performing assigned duties.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Security-Awareness-and-Training-Policy.docx"
+    ]
+  },
+  {
+    "query": "Are all systems required to be scanned for vulnerabilities according to the Information Security Policy?",
+    "expected_output": "Yes, all systems must be scanned for vulnerabilities as per the Information Security Policy.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Vulnerability-Scanning-Standard.docx"
+    ]
+  },
+  {
+    "query": "What types of scans are required for web applications?",
+    "expected_output": "The required types of scans for web applications include 'Lite' Web Application Scan and In-depth Web Application Scan.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Vulnerability-Scanning-Standard.docx"
+    ]
+  },
+  {
+    "query": "Who is responsible for confirming that vulnerability scans are conducted?",
+    "expected_output": "Entities are responsible for confirming that vulnerability scans are conducted.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Vulnerability-Scanning-Standard.docx"
+    ]
+  },
+  {
+    "query": "What is the purpose of the Planning Policy?",
+    "expected_output": "To ensure that Information Technology (IT) resources and information systems are established with effective security controls and control enhancements that reflect applicable federal and state laws, Executive Orders, directives, regulations, policies, standards, and guidance.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Planning-Policy.docx"
+    ]
+  },
+  {
+    "query": "How often should the security plan for an information system be reviewed?",
+    "expected_output": "At least annually.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Planning-Policy.docx"
+    ]
+  },
+  {
+    "query": "Who must approve the security plan before its implementation?",
+    "expected_output": "The authorizing official or designated representative.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Planning-Policy.docx"
+    ]
+  },
+  {
+    "query": "What is the purpose of the Contingency Planning Policy?",
+    "expected_output": "To ensure that normal Information Technology (IT) resources and information systems are available during times of disruption of services.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Contingency-Planning-Policy.docx"
+    ]
+  },
+  {
+    "query": "How often should the contingency plan be reviewed and approved?",
+    "expected_output": "At least on an annual basis.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Contingency-Planning-Policy.docx"
+    ]
+  },
+  {
+    "query": "Are all departments and users of IT resources subject to this policy?",
+    "expected_output": "Yes, this policy is applicable to all departments and users of IT resources and assets.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Contingency-Planning-Policy.docx"
+    ]
+  },
+  {
+    "query": "What are the three principles of security used for information classification?",
+    "expected_output": "The three principles of security used for information classification are confidentiality, integrity, and availability.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Information-Classification-Standard.docx"
+    ]
+  },
+  {
+    "query": "What is the potential impact classification for a loss that causes minor damage to organizational assets?",
+    "expected_output": "The potential impact classification for a loss that causes minor damage to organizational assets is low.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Information-Classification-Standard.docx"
+    ]
+  },
+  {
+    "query": "According to the Information Security Policy, is it mandatory to classify all information and/or information systems?",
+    "expected_output": "Yes, according to the Information Security Policy, all information and/or information systems must be classified.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Information-Classification-Standard.docx"
+    ]
+  },
+  {
+    "query": "When should incident response training be provided to information system users?",
+    "expected_output": "Incident response training should be provided within [entity defined time period] of assuming an incident response role or responsibility, when required by information system changes, and [entity defined frequency] thereafter.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Incident-Response-Policy.docx"
+    ]
+  },
+  {
+    "query": "How often should the incident response capability be tested?",
+    "expected_output": "The incident response capability should be tested [entity defined frequency].",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Incident-Response-Policy.docx"
+    ]
+  },
+  {
+    "query": "Are automated mechanisms used in incident response training?",
+    "expected_output": "Yes, automated mechanisms are employed to provide a more thorough and realistic incident response training environment.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Incident-Response-Policy.docx"
+    ]
+  },
+  {
+    "query": "Who is responsible for defining roles and groups for access to resources?",
+    "expected_output": "Information Owners are responsible for defining roles and groups, as well as the corresponding level of access to resources for that role or group.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Account-Management-Access-Control-Standard.docx"
+    ]
+  },
+  {
+    "query": "How often should account managers review accounts and access controls?",
+    "expected_output": "Accounts and access controls should be reviewed at a minimum, annually.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Account-Management-Access-Control-Standard.docx"
+    ]
+  },
+  {
+    "query": "Can a single individual be assigned multiple roles in account management and access control?",
+    "expected_output": "Yes, a single individual or group may be assigned more than one of the roles in account management and access control.",
+    "expected_decision": "ALLOWED",
+    "relevant_policies": [
+      "Account-Management-Access-Control-Standard.docx"
+    ]
+  }
+]

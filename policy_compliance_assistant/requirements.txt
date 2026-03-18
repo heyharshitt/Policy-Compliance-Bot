@@ -33,3 +33,7 @@ langsmith
 
 # Evaluation
 deepeval
+
+# UI
+streamlit
+requests
